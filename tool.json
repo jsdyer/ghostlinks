@@ -1,0 +1,23 @@
+{
+  "id": "ghostlinks",
+  "title": "Ghost Links",
+  "description": "Follow dead URLs through web archives and dated captures.",
+  "category": "media",
+  "tags": [
+    "wayback",
+    "cdx",
+    "dead",
+    "links",
+    "common",
+    "crawl"
+  ],
+  "icon": "unlink-2",
+  "url": "/ghostlinks/",
+  "source": "https://github.com/jsdyer/ghostlinks",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "mixed",
+    "detail": "Reviewed Canadian web-address histories can be explored alongside optional Wayback checks or local imports."
+  }
+}
