@@ -27,3 +27,13 @@ python3 -m http.server 8000 -d dist
 ```
 
 GitHub Actions deploys the build artifact to GitHub Pages. The app's stylesheet, scripts, and data use relative paths so the same build works in the project subdirectory.
+
+
+<!-- coolcode:guide -->
+Paste up to 50 public URLs into the batch checker to find nearby Wayback captures and download a dated JSON receipt. Current HTTP checks are optional. A browser restriction, timeout or blocked HEAD request is inconclusive, not proof that the page is dead.
+<!-- /coolcode:guide -->
+
+
+## Added browser workflow
+
+Paste up to 50 public URLs into the batch checker to find nearby Wayback captures and download a dated JSON receipt. Current HTTP checks are optional. A browser restriction, timeout or blocked HEAD request is inconclusive, not proof that the page is dead.

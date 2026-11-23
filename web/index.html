@@ -8,6 +8,7 @@
   <title>Ghost Links · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./batch.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body>
@@ -77,6 +78,15 @@
         <ol id="index-list" class="import-list"></ol>
         <button id="index-more" class="button" type="button" hidden>Show more</button>
       </details>
+    </section>
+    <section class="panel" id="batch" aria-labelledby="batch-heading">
+      <h2 id="batch-heading">Check a list of links</h2>
+      <form id="batch-form"><label for="batch-input">Public URLs, one per line (up to 50)</label><textarea id="batch-input" rows="6" maxlength="103000" placeholder="https://example.ca/old-page" required></textarea>
+      <label for="batch-date">Closest archive date (optional)</label><input id="batch-date" type="date">
+      <label><input id="check-live" type="checkbox"> Also request current HTTP status from each website</label>
+      <p class="help">Starting sends each address to Internet Archive. The optional status check contacts each website without cookies. Browser restrictions can make a working link inconclusive.</p>
+      <div class="links"><button type="submit" id="batch-run" class="button">Check links and archives</button><button type="button" id="batch-stop" class="button" hidden>Stop</button><button type="button" id="batch-export" class="button" disabled>Save results JSON</button></div></form>
+      <p id="batch-status" role="status"></p><div class="batch-scroll"><table><thead><tr><th>Address</th><th>Current response</th><th>Closest capture</th><th>Archive</th></tr></thead><tbody id="batch-rows"></tbody></table></div>
     </section>
     <div class="archive-grid">
       <aside class="panel directory" aria-labelledby="cases-heading">

@@ -116,3 +116,4 @@ input[type="text"], input[type="search"] { display: block; padding: .66rem .7rem
 #closest input { border: 1px solid #859581; background: #fffef8; padding: .3rem .4rem; min-height: 2.15rem; }
 #closest .links { margin-top: .3rem; }
 button[disabled] { cursor: wait; opacity: .65; }
+#batch textarea{display:block;width:100%;font:inherit;padding:.8rem;border:1px solid #9ca99e;border-radius:.35rem;margin:.5rem 0 1rem}#batch input[type=checkbox]{width:auto}.batch-scroll{overflow:auto}.batch-scroll table{width:100%;border-collapse:collapse}.batch-scroll th,.batch-scroll td{text-align:left;padding:.7rem;border-bottom:1px solid #cdd3cd;vertical-align:top}.batch-scroll td:first-child{overflow-wrap:anywhere;min-width:15rem}
