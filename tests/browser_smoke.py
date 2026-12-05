@@ -1,0 +1,71 @@
+"""Run after scripts/build.py with Playwright and Chromium. No third-party requests."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def exercise(browser, base, width):
+    page = browser.new_page(viewport={"width":width, "height":900})
+    errors, requests = [], []
+    page.on("pageerror",lambda error: errors.append(str(error)))
+    sample = json.loads((ROOT/"web/examples.json").read_text())["sites"][0]["lookups"][0]
+    replies = [sample, {"archived_snapshots":{}}, {"error":{"code":"timeout"},"archived_snapshots":{}},
+               {"error":{"code":"timeout"},"archived_snapshots":{}}]
+    def answer(route):
+        requests.append(route.request.url)
+        route.fulfill(json=replies.pop(0),headers={"Access-Control-Allow-Origin":"*"})
+    page.route("https://archive.org/**",answer)
+    page.route("**/assets/tool-metrics.js",lambda r:r.fulfill(body="",content_type="text/javascript"))
+    page.goto(base)
+    expect(page.locator("#case-count")).to_have_text("8")
+    page.locator('#starters a').first.click()
+    expect(page.locator("#saved-example h3")).to_have_count(3)
+    page.reload()
+    expect(page.locator("#target")).to_have_value("http://www.chebucto.ns.ca/")
+    assert not requests
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator("#find-capture").click()
+    expect(page.locator("#answer")).to_contain_text("20 days before")
+    expect(page.locator("#capture-result a").first).to_have_attribute("href",sample["archived_snapshots"]["closest"]["url"].replace("http:","https:",1))
+    page.locator("#target").fill("example.org/blog/post?a=1&b=2")
+    expect(page.locator("#answer")).to_be_hidden()
+    page.locator("#find-capture").click()
+    expect(page.locator("#answer")).to_contain_text("no match")
+    assert "%26b%3D2" in requests[-1]
+    page.locator("#find-capture").click()
+    expect(page.locator("#answer")).to_contain_text("lookup failed")
+    page.locator("#batch-input").fill("example.org")
+    page.locator("#batch-run").click()
+    expect(page.locator("#batch-rows")).to_contain_text("lookup unavailable")
+    page.goto(base+"#case=industry")
+    expect(page.locator("#record-heading")).to_have_text("Industry Canada")
+    page.locator('[data-case="health"]').click()
+    expect(page.locator("#record-heading")).to_have_text("Health Canada")
+    page.goto(base+"#url=https%3A%2F%2Fexample.org%2F")
+    expect(page.locator("#target")).to_have_value("https://example.org/")
+    assert len(requests)==4
+    assert not errors,errors
+    page.close()
+    page=browser.new_page(java_script_enabled=False,viewport={"width":width,"height":900})
+    page.goto(base+"old-web/")
+    expect(page.locator(".year-grid article")).to_have_count(15)
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.close()
+
+
+if __name__=="__main__":
+    server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=ROOT/"dist"))
+    Thread(target=server.serve_forever,daemon=True).start()
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=os.getenv("CHROME"))
+        for width in (1200,320):
+            exercise(browser,f"http://127.0.0.1:{server.server_port}/",width)
+        browser.close()
+    server.shutdown()
+    print("Ghost Links browser checks passed")

@@ -48,3 +48,33 @@ test("imports Common Crawl JSON lines with separate provenance and no Wayback re
   assert.throws(() => parseIndex("{}"),/No valid/);
   assert.throws(() => parseIndex("bad file"),/Expected/);
 });
+
+import { closestCapture, dateDifference } from "../web/model.mjs";
+import { readFileSync } from "node:fs";
+
+test("distinguish an empty index answer from upstream errors inside HTTP 200", () => {
+  assert.equal(closestCapture({archived_snapshots:{}}),null);
+  assert.throws(()=>closestCapture({error:{code:"timeout"},archived_snapshots:{}}));
+  assert.throws(()=>closestCapture({}));
+  assert.throws(()=>closestCapture({archived_snapshots:{closest:{available:true,url:"https://example.com/"}}}));
+});
+
+test("compare requested and returned calendar dates in UTC", () => {
+  assert.equal(dateDifference("1999-01-01","19981212023718"),"20 days before 1999-01-01.");
+  assert.equal(dateDifference("2004-02-29","20040301010000"),"1 day after 2004-02-29.");
+  assert.equal(dateDifference("2004-02-29","20040229235959"),"Captured on the requested day.");
+  assert.equal(dateDifference("","20040229235959"),"");
+});
+
+test("every saved example has a dated, trusted Wayback link", () => {
+  const examples=JSON.parse(readFileSync(new URL("../web/examples.json",import.meta.url)));
+  for(const site of examples.sites){
+    assert.ok(site.lookups.length>=2);
+    for(const row of site.lookups){
+      const copy=closestCapture(row);
+      assert.equal(new URL(copy.replay).origin,"https://web.archive.org");
+      assert.match(copy.original,/^https?:\/\//);
+      assert.ok(validStamp(row.timestamp+"000000"));
+    }
+  }
+});

@@ -1,5 +1,5 @@
 import {batchAddresses,checkLabel} from './batch-model.mjs';
-import {availableURL,replayURL,captureLabel,waybackCalendar} from './model.mjs';
+import {availableURL,closestCapture,captureLabel,waybackCalendar} from './model.mjs';
 const $=id=>document.getElementById(id);
 let rows=[],generation=0;
 const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
@@ -23,9 +23,9 @@ $('batch-form').addEventListener('submit',async event=>{
     }
     if(token!==generation)break;
     try{const response=await fetch(availableURL(record.url,$('batch-date').value),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
-      if(!response.ok)throw Error();const data=await response.json(),closest=data.archived_snapshots?.closest;
-      record.archive=closest?.available?replayURL(closest.url,closest.timestamp):'';
-      record.archiveStatus=record.archive?captureLabel(closest.timestamp):'No capture returned';
+      if(!response.ok)throw Error();const closest=closestCapture(await response.json());
+      record.archive=closest?.replay || '';
+      record.archiveStatus=record.archive?captureLabel(closest.stamp):'No capture returned';
     }catch{record.archiveStatus='Archive lookup unavailable';}
     record.checkedAt=new Date().toISOString();if(token!==generation)break;render();
     if(i+1<rows.length)await new Promise(resolve=>setTimeout(resolve,1000));

@@ -110,3 +110,26 @@ export function parseIndex(text) {
   if (!unique.size) throw new Error("No valid timestamp and URL pairs were found in this export.");
   return [...unique.values()].sort((a,b) => a.date.localeCompare(b.date));
 }
+
+// The availability API can report a timeout inside an HTTP 200 response.
+export function closestCapture(data) {
+  const snapshots = data?.archived_snapshots;
+  if (data?.error || !snapshots || typeof snapshots !== "object" || Array.isArray(snapshots)) {
+    throw new Error("The archive did not return a usable index response.");
+  }
+  const row = snapshots.closest;
+  if (!row || row.available === false) return null;
+  const replay = row.available === true && replayURL(row.url,row.timestamp);
+  if (!replay) throw new Error("Invalid archive link.");
+  return { replay, stamp: row.timestamp, original: replay.split("/web/" + row.timestamp + "/")[1] };
+}
+
+export function dateDifference(day,stamp) {
+  if (!day || !validStamp(stamp)) return "";
+  const actual = captureLabel(stamp).slice(0,10);
+  const days = (Date.parse(actual) - Date.parse(day)) / 86400000;
+  if (!Number.isFinite(days)) return "";
+  if (days === 0) return "Captured on the requested day.";
+  return Math.abs(days).toLocaleString() + (Math.abs(days) === 1 ? " day " : " days ") +
+    (days < 0 ? "before " : "after ") + day + ".";
+}

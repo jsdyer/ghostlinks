@@ -3,6 +3,7 @@
 import json
 import re
 import shutil
+from history import publish
 from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -64,6 +65,7 @@ def main():
     snapshot = json.loads((SOURCE / "cases.json").read_text(encoding="utf-8"))
     validate(snapshot)
     shutil.copytree(SOURCE, OUTPUT, dirs_exist_ok=True)
+    publish(OUTPUT, json.loads((SOURCE / "examples.json").read_text()))
     (OUTPUT / ".nojekyll").touch()
     total = sum(len(record["captures"]) for record in snapshot["cases"])
     print(f"Built {len(snapshot['cases'])} research files with {total} indexed captures.")

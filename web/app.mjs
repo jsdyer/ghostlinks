@@ -1,4 +1,4 @@
-import { addressKey, availableURL, captureLabel, normalizeAddress, parseIndex, replayURL, waybackCalendar } from "./model.mjs";
+import { addressKey, availableURL, captureLabel, normalizeAddress, parseIndex, closestCapture, dateDifference, waybackCalendar } from "./model.mjs";
 
 const byId = id => document.getElementById(id);
 const urlInput = byId("target");
@@ -40,35 +40,33 @@ function updateResearch(researchValue) {
   byId("capture-result").replaceChildren();
   byId("capture-status").textContent = "";
   byId("url-links").replaceChildren();
-  byId("closest").hidden = true;
+  byId("answer").hidden = true;
+  byId("saved-example").hidden = true;
   try {
     currentAddress = normalizeAddress(researchValue);
   } catch (error) {
     currentAddress = "";
-    byId("url-status").textContent = error.message;
+    byId("url-status").textContent = researchValue.trim() ? error.message : "";
     renderImport();
     return;
   }
   const matchingCase = cases.find(record => addressKey(record.url) === addressKey(currentAddress));
-  byId("url-status").textContent = currentAddress;
+  byId("url-status").textContent = "Other ways to explore " + currentAddress;
   byId("url-links").append(
-    link("Wayback calendar ↗", waybackCalendar(currentAddress)),
-    link("Open requested address ↗", currentAddress),
-    link("Common Crawl index ↗", "https://index.commoncrawl.org/"),
-    link("Government of Canada Web Archive ↗", "https://webarchiveweb.bac-lac.canada.ca/")
+    link("Browse all Wayback dates ↗", waybackCalendar(currentAddress)),
+    link("Visit the original address ↗", currentAddress)
   );
-  byId("closest").hidden = false;
-  if (matchingCase && selected !== matchingCase.id) selectCase(matchingCase.id, false);
+  if (matchingCase) {
+    const file = node("a","See our redirect history for this address ↓");
+    file.href = "#case=" + matchingCase.id;
+    byId("url-links").append(file);
+  }
   renderImport();
 }
 
 async function findCapture(event) {
   event.preventDefault();
-  try {
-    if (normalizeAddress(urlInput.value) !== currentAddress) updateResearch(urlInput.value);
-  } catch {
-    updateResearch(urlInput.value);
-  }
+  updateResearch(urlInput.value);
   if (!currentAddress) return;
   const address = currentAddress;
   const day = byId("archive-date").value;
@@ -76,6 +74,9 @@ async function findCapture(event) {
   inflight?.abort();
   inflight = controller;
   const timer = setTimeout(() => controller.abort(), 12000);
+  const answer = byId("answer");
+  answer.hidden = false;
+  answer.dataset.state = "waiting";
   byId("find-capture").disabled = true;
   byId("capture-result").replaceChildren();
   byId("capture-status").textContent = "Asking the Wayback availability index…";
@@ -86,17 +87,23 @@ async function findCapture(event) {
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
     if (inflight !== controller) return;
-    const result = data.archived_snapshots?.closest;
-    const replay = result?.available && replayURL(result.url,result.timestamp);
-    if (replay) {
-      byId("capture-status").textContent = `Indexed capture · ${captureLabel(result.timestamp)}`;
-      byId("capture-result").append(link("Open reported capture ↗",replay));
+    const result = closestCapture(data);
+    if (result) {
+      answer.dataset.state = "found";
+      byId("capture-status").textContent = "Wayback lists a copy from " + captureLabel(result.stamp) + ". " + dateDifference(day,result.stamp);
+      const open = link("Open the archived page ↗",result.replay);
+      open.className = "action";
+      byId("capture-result").append(open,link("Check the index entry ↗",availableURL(address,day)),
+        node("p","Address in the archive · " + result.original),
+        node("p","Check the page itself before citing it. The archive can point to a different address, and some pages or images may no longer load."));
     } else {
-      byId("capture-status").textContent = "No closest capture was returned. Other URLs, dates, and archives may have evidence.";
+      answer.dataset.state = "unknown";
+      byId("capture-status").textContent = "Wayback returned no match for this lookup. Try the calendar, another date or an older spelling of the address. The page may still exist.";
     }
   } catch {
     if (inflight === controller) {
-      byId("capture-status").textContent = "The live lookup did not complete. Try the Wayback calendar or import an index file.";
+      answer.dataset.state = "unknown";
+      byId("capture-status").textContent = "The archive lookup failed. We could not tell whether a copy exists. Try again or open the Wayback calendar below.";
     }
   } finally {
     clearTimeout(timer);
@@ -222,6 +229,7 @@ function renderRecord(record) {
   const research = node("button","Investigate this address","button");
   research.type = "button";
   research.addEventListener("click",() => {
+    byId("archive-date").value = "";
     urlInput.value = record.url;
     updateResearch(record.url);
     urlInput.focus();
@@ -242,8 +250,7 @@ function selectCase(id, updateHash = true) {
   if (!record) return;
   selected = id;
   if (updateHash) {
-    const params = new URLSearchParams(location.hash.slice(1));
-    params.set("case",id);
+    const params = new URLSearchParams({case:id});
     history.replaceState(null,"","#" + params);
   }
   renderRecord(record);
@@ -252,30 +259,53 @@ function selectCase(id, updateHash = true) {
   }
 }
 
-function readLocation(prefill = true) {
+function showExample(id) {
+  const source = Array.from(byId("examples").content.children).find(item => item.id === id);
+  if (!source) return;
+  urlInput.value = source.dataset.address;
+  byId("archive-date").value = source.dataset.day;
+  updateResearch(urlInput.value);
+  const panel = byId("saved-example");
+  const example = source.cloneNode(true);
+  example.querySelector('a[href*="#example="]').remove();
+  example.querySelector(".paths").remove();
+  const heading = example.querySelector("h2");
+  heading.tabIndex = -1;
+  panel.replaceChildren(example,node("p","These are saved Wayback index results. Each large date shows when the archive captured the page. Replay and images depend on the Internet Archive. Change the date above to look for another copy."));
+  panel.hidden = false;
+  heading.focus({preventScroll:true});
+  byId("research").scrollIntoView();
+}
+
+function readLocation() {
   const params = new URLSearchParams(location.hash.slice(1));
-  if (prefill && params.has("url")) {
+  if (params.has("example")) showExample(params.get("example"));
+  if (params.has("url")) {
     urlInput.value = params.get("url").slice(0,2048);
+    byId("archive-date").value = params.get("date") || "";
     updateResearch(urlInput.value);
+    byId("research").scrollIntoView();
   }
-  if (params.has("case")) {
+  if (cases.some(item => item.id === params.get("case"))) {
     selectCase(params.get("case"),false);
-  } else if (params.has("url") && currentAddress) {
-    const matching = cases.find(record => addressKey(record.url) === addressKey(currentAddress));
-    if (matching) selectCase(matching.id,false);
+    byId("record-heading").focus();
+    byId("record-heading").scrollIntoView();
   }
 }
 
 caseList.addEventListener("click",event => {
   const button = event.target.closest("button[data-case]");
-  if (button) selectCase(button.dataset.case);
+  if (!button) return;
+  selectCase(button.dataset.case);
+  if (matchMedia("(max-width:740px)").matches) byId("record-heading").focus();
 });
 byId("case-search").addEventListener("input",renderCases);
-byId("url-form").addEventListener("submit",event => {
-  event.preventDefault();
-  updateResearch(urlInput.value);
+byId("starters").addEventListener("click",event => {
+  if (event.target.hash && event.target.hash === location.hash) readLocation();
 });
-byId("closest-form").addEventListener("submit",findCapture);
+urlInput.addEventListener("input",() => updateResearch(urlInput.value));
+byId("archive-date").addEventListener("input",() => updateResearch(urlInput.value));
+byId("url-form").addEventListener("submit",findCapture);
 byId("index-file").addEventListener("change",openIndex);
 byId("clear-index").addEventListener("click",() => {imported = []; visibleIndex = 25; renderImport();});
 byId("index-more").addEventListener("click",() => { visibleIndex += 25; renderImport(); });
@@ -296,7 +326,8 @@ try {
   byId("checked").textContent = collectionDate;
   renderCases();
   selectCase(cases[0].id,false);
-  readLocation(false);
+  if (new URLSearchParams(location.hash.slice(1)).has("case")) readLocation();
+  if (currentAddress && byId("answer").hidden && byId("saved-example").hidden) updateResearch(urlInput.value);
 } catch {
   byId("case-status").textContent = "The research files could not be loaded. You can still investigate an address above.";
 }

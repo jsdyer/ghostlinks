@@ -1,7 +1,7 @@
 {
   "id": "ghostlinks",
   "title": "Ghost Links",
-  "description": "Follow dead URLs through web archives and dated captures.",
+  "description": "Look for an archived copy of any public web page by date, explore early websites or trace old Canadian government links.",
   "category": "media",
   "tags": [
     "wayback",
@@ -9,7 +9,12 @@
     "dead",
     "links",
     "common",
-    "crawl"
+    "crawl",
+    "Internet Archive",
+    "old websites",
+    "link rot",
+    "GeoCities",
+    "Chebucto"
   ],
   "icon": "unlink-2",
   "url": "/ghostlinks/",
@@ -18,6 +23,13 @@
   "access": "browser",
   "data_info": {
     "mode": "mixed",
-    "detail": "Reviewed Canadian web-address histories can be explored alongside optional Wayback checks or local imports."
-  }
+    "detail": "Internet Archive supplies dated capture links. Separate Canadian examples include reviewed redirects and publisher links."
+  },
+  "project_sitemap": true,
+  "use_cases": [
+    {
+      "path": "old-web/",
+      "title": "Explore five early websites in the Wayback Machine"
+    }
+  ]
 }

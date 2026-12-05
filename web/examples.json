@@ -1,0 +1,225 @@
+{
+  "checked": "2026-12-04",
+  "sites": [
+    {
+      "id": "chebucto",
+      "title": "Chebucto Community Net",
+      "short": "Chebucto",
+      "prompt": "The Halifax community network kept the same hostname in all three entries. The December 2006 copy came just one day before the date requested.",
+      "lookups": [
+        {
+          "url": "http://www.chebucto.ns.ca/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/19981212023718/http://www.chebucto.ns.ca:80/",
+              "timestamp": "19981212023718"
+            }
+          },
+          "timestamp": "19990101"
+        },
+        {
+          "url": "http://www.chebucto.ns.ca/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20030130080948/http://www.chebucto.ns.ca:80/",
+              "timestamp": "20030130080948"
+            }
+          },
+          "timestamp": "20030101"
+        },
+        {
+          "url": "http://www.chebucto.ns.ca/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20061231071950/http://www.chebucto.ns.ca:80/",
+              "timestamp": "20061231071950"
+            }
+          },
+          "timestamp": "20070101"
+        }
+      ]
+    },
+    {
+      "id": "geocities",
+      "title": "GeoCities",
+      "short": "GeoCities",
+      "prompt": "Look at the address under each date. The early copies use numbered GeoCities servers. The 2007 entry uses the familiar www address.",
+      "lookups": [
+        {
+          "url": "http://www.geocities.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/19961226182558/http://www3.geocities.com:80/",
+              "timestamp": "19961226182558"
+            }
+          },
+          "timestamp": "19970101"
+        },
+        {
+          "url": "http://www.geocities.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/19981212034415/http://www9.geocities.com:80/",
+              "timestamp": "19981212034415"
+            }
+          },
+          "timestamp": "19990101"
+        },
+        {
+          "url": "http://www.geocities.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20071202031442/http://www.geocities.com/",
+              "timestamp": "20071202031442"
+            }
+          },
+          "timestamp": "20080101"
+        }
+      ]
+    },
+    {
+      "id": "netscape",
+      "title": "Netscape",
+      "short": "Netscape",
+      "prompt": "Wayback points to www98.netscape.com in 1998. Compare the later addresses, then look for the browser download in each replay.",
+      "lookups": [
+        {
+          "url": "http://www.netscape.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/19981212034416/http://www98.netscape.com:80/",
+              "timestamp": "19981212034416"
+            }
+          },
+          "timestamp": "19990101"
+        },
+        {
+          "url": "http://www.netscape.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20030201101142/http://netscape.com:80/",
+              "timestamp": "20030201101142"
+            }
+          },
+          "timestamp": "20030101"
+        },
+        {
+          "url": "http://www.netscape.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20070102080748/http://www.netscape.com:80/",
+              "timestamp": "20070102080748"
+            }
+          },
+          "timestamp": "20070101"
+        }
+      ]
+    },
+    {
+      "id": "yahoo",
+      "title": "Yahoo!",
+      "short": "Yahoo!",
+      "prompt": "All three Yahoo matches fall after New Year’s Day. The first two recorded addresses even omit www.",
+      "lookups": [
+        {
+          "url": "http://www.yahoo.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/19990116224322/http://yahoo.com:80/",
+              "timestamp": "19990116224322"
+            }
+          },
+          "timestamp": "19990101"
+        },
+        {
+          "url": "http://www.yahoo.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20030127104212/http://www.yahoo.com:80/",
+              "timestamp": "20030127104212"
+            }
+          },
+          "timestamp": "20030101"
+        },
+        {
+          "url": "http://www.yahoo.com/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20070102121834/http://www.yahoo.com:80/",
+              "timestamp": "20070102121834"
+            }
+          },
+          "timestamp": "20070101"
+        }
+      ]
+    },
+    {
+      "id": "cbc",
+      "title": "CBC",
+      "short": "CBC",
+      "prompt": "The earliest match uses www1.cbc.ca. The 2007 entry falls exactly on the day requested. Try comparing the headlines or the links to radio.",
+      "lookups": [
+        {
+          "url": "http://www.cbc.ca/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/19981212034326/http://www1.cbc.ca:80/",
+              "timestamp": "19981212034326"
+            }
+          },
+          "timestamp": "19990101"
+        },
+        {
+          "url": "http://www.cbc.ca/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20021202181925/http://www.cbc.ca:80/",
+              "timestamp": "20021202181925"
+            }
+          },
+          "timestamp": "20030101"
+        },
+        {
+          "url": "http://www.cbc.ca/",
+          "archived_snapshots": {
+            "closest": {
+              "status": "200",
+              "available": true,
+              "url": "http://web.archive.org/web/20070101195703/http://www.cbc.ca:80/",
+              "timestamp": "20070101195703"
+            }
+          },
+          "timestamp": "20070101"
+        }
+      ]
+    }
+  ]
+}
