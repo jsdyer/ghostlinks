@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   <script type="module" src="./batch.mjs"></script>
+  <script type="module" src="./screenshots.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ghostlinks/">
 </head>
@@ -36,6 +37,8 @@
         <p>Visit a Halifax community network, an old search engine or the home of millions of personal websites.</p>
         <div id="starters" class="links"></div>
         <p><a href="./old-web/">Browse all five website histories →</a></p>
+        <a class="shot-teaser" href="#screenshots"><img src="./wiki-dec.png" alt=""><span>See Wikipedia in 2001 and compare screenshots ↓</span></a>
+        <small>Preview by <a href="https://commons.wikimedia.org/wiki/File:Wikipedia_Screenshot_2001-12-17.png">Agon S. Buchholz</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
       </div>
     </div>
   </section>
@@ -58,7 +61,7 @@
       </div>
       <p id="url-status" class="status" role="status"></p>
       <div id="url-links" class="links"></div>
-      <p class="paths"><a href="#files">Trace Canadian government redirects</a> · <a href="#batch">Check up to 50 links</a> · <a href="#methods">What can I learn?</a></p>
+      <p class="paths"><a href="#screenshots">Compare screenshots</a> · <a href="#files">Trace Canadian government redirects</a> · <a href="#batch">Check up to 50 links</a> · <a href="#methods">What can I learn?</a></p>
       <details class="import">
         <summary>Import CDX or index results</summary>
         <p>Load a Wayback CDX JSON array or newline-delimited Common Crawl index export to make a local timeline. Your file stays in this browser.</p>
@@ -69,6 +72,33 @@
         <p id="index-status" class="status" role="status"></p>
         <ol id="index-list" class="import-list"></ol>
         <button id="index-more" class="button" type="button" hidden>Show more</button>
+      </details>
+    </section>
+    <section id="screenshots" class="panel" aria-labelledby="shot-heading">
+      <h2 id="shot-heading">Compare two screenshots</h2>
+      <p>Open either picture at full size. To compare other pages, open two archive replays, take a screenshot of each and choose the pictures below. Check the dates on the replays. Missing images and different screen widths can change how a page looks.</p>
+      <p id="wiki-story">In July 2001 Wikipedia announced more than 6,000 articles. By December it claimed more than 19,000. Look for the new globe and news section. These dates describe the pages shown in the screenshots.</p>
+      <div class="shots">
+        <figure>
+          <h3>27 July 2001</h3>
+          <a class="picture" href="./wiki-jul.png" target="_blank" rel="noopener"><img src="./wiki-jul.png" loading="lazy" width="1737" height="861" alt="Wikipedia’s July homepage has a plain HomePage heading and rows of blue subject links. Open full size."></a>
+          <figcaption>Wikipedia contributors · Screenshot by <a href="https://commons.wikimedia.org/wiki/File:Wikipedia2001.png">RodiauOUI</a>, unchanged · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+          <label hidden>Choose left screenshot<input type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <p role="status"></p>
+        </figure>
+        <figure>
+          <h3>17 December 2001</h3>
+          <a class="picture" href="./wiki-dec.png" target="_blank" rel="noopener"><img src="./wiki-dec.png" loading="lazy" width="1115" height="1207" alt="The December Wikipedia replay shows a globe, a larger title and links to current events. Open full size."></a>
+          <figcaption>Wikipedia contributors · Screenshot by <a href="https://commons.wikimedia.org/wiki/File:Wikipedia_Screenshot_2001-12-17.png">Agon S. Buchholz</a>, unchanged · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://web.archive.org/web/20011217201553/http://www.wikipedia.com/" target="_blank" rel="noopener noreferrer">Try the replay shown in the address bar ↗</a></figcaption>
+          <label hidden>Choose right screenshot<input type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <p role="status"></p>
+        </figure>
+      </div>
+      <div class="links"><button type="button" class="button" id="restore-shots" hidden>Clear my pictures and restore Wikipedia</button><a href="#research">Back to the lookup ↑</a></div>
+      <p class="help">Choose PNG, JPEG or WebP files up to 12 MiB each. This page keeps your pictures in this browser and sends no image to a server. Reload or clear them to return to the examples.</p>
+      <details><summary>Why don’t all captures have screenshots?</summary>
+        <p>A Wayback link lets you visit a saved page. Publishing a picture of it raises separate rights questions, including rights to photos and artwork. We show examples with documented reuse terms. For other sites we link to the replay and let you compare pictures privately. Check the licence, permission or applicable exception before sharing.</p>
+        <a href="https://archivesupport.zendesk.com/hc/en-us/articles/360014759692-Rights">Internet Archive guidance on rights ↗</a>
       </details>
     </section>
     <section id="files" class="panel">

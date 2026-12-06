@@ -40,7 +40,7 @@ def render_example(item):
       <h2>{esc(item["title"])}</h2><p>{esc(item["prompt"])}</p>
       <div class="year-grid">{"".join(cards)}</div>
       <p class="paths"><a href="https://web.archive.org/web/*/{esc(first['url'])}">Browse other dates in the Wayback calendar ↗</a></p>
-      <a href="{BASE}#example={key}">Try another date for this site →</a>
+      <a href="{BASE}#example={key}">Try another date for this site →</a> · <a href="{BASE}#screenshots">Compare your screenshots</a>
     </section>'''
 
 
@@ -78,7 +78,9 @@ def publish(output, examples):
 <main><div class="hero"><div class="wrap guide"><p class="kicker">Internet Archive · Wayback Machine</p>
 <h1>Visit the early web</h1>
 <p>Open two dates for the same homepage. What could you do there in a dial-up browser? Which links or services disappeared?</p>
-<nav class="links" aria-label="Jump to a website">{nav}</nav></div></div>
+<nav class="links" aria-label="Jump to a website">{nav}</nav>
+<a class="shot-teaser" href="../#screenshots"><img src="../wiki-dec.png" alt=""><span>Compare two Wikipedia homepages from 2001 or bring your own screenshots →</span></a>
+<small>Preview by Agon S. Buchholz · <a href="https://commons.wikimedia.org/wiki/File:Wikipedia_Screenshot_2001-12-17.png">Source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></div></div>
 <div class="wrap workbench"><p>We asked for New Year’s Day in different years. Each large date is the actual copy Wayback suggested. It can be weeks away or use another hostname. Compare the addresses below the buttons.</p>
 <p>These selected index entries were checked on {esc(examples["checked"])}. An entry can survive even when a replay or its images fail. The live index may return a different match.</p>
 {clock}{cards}<p class="paths"><a href="../">Try your own address or explore Canadian government redirects →</a></p></div></main>

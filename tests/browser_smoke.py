@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import re
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
@@ -24,6 +25,23 @@ def exercise(browser, base, width):
     page.route("**/assets/tool-metrics.js",lambda r:r.fulfill(body="",content_type="text/javascript"))
     page.goto(base)
     expect(page.locator("#case-count")).to_have_text("8")
+    page.locator('.shot-teaser').click()
+    expect(page.locator('.shots figure')).to_have_count(2)
+    for img in page.locator('.picture img').all():
+        img.evaluate('image=>image.decode()')
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator('#screenshots').screenshot(path=f"/tmp/ghost-{width}.png")
+    files=page.locator('.shots input')
+    files.first.set_input_files(str(ROOT/'web/wiki-dec.png'))
+    expect(page.locator('.picture').first).to_have_attribute('href',re.compile('^blob:'))
+    expect(page.locator('#wiki-story')).to_be_hidden()
+    expect(page.locator('.shots figcaption').first).to_be_hidden()
+    files.last.set_input_files(dict(name='bad.png',mimeType='image/png',buffer=b'<html>'))
+    expect(page.locator('.shots [role=status]').last).to_contain_text('Could not read')
+    page.locator('#restore-shots').click()
+    expect(page.locator('.picture').first).to_have_attribute('href','./wiki-jul.png')
+    expect(page.locator('#wiki-story')).to_be_visible()
+    assert not requests
     page.locator('#starters a').first.click()
     expect(page.locator("#saved-example h3")).to_have_count(3)
     page.reload()

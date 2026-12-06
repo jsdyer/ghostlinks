@@ -176,6 +176,9 @@ function archiveEvent(capture) {
   );
   const links = node("div",undefined,"links");
   links.append(link("Open capture ↗",capture.archive),link("Index receipt ↗",capture.source));
+  const compare=node("a","Compare screenshots");
+  compare.href="#screenshots";
+  links.append(compare);
   row.append(links);
   return row;
 }

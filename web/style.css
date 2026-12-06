@@ -158,3 +158,17 @@ h1{font-size:clamp(3.5rem,7vw,5rem)}
 .clock li::before{content:"";position:absolute;left:calc(-1.2rem - 6px);top:.8rem;width:10px;height:10px;border-radius:50%;background:#42654d}
 .clock time{font-family:var(--mono)}
 #capture-result p{flex-basis:100%}
+
+#screenshots{scroll-margin-top:1rem}
+#screenshots>p{max-width:88ch;margin:.7rem 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.25rem;margin:1.2rem 0}
+.shots figure{min-width:0;margin:0;display:flex;flex-direction:column;gap:.65rem;overflow-wrap:anywhere}
+.shots .picture{display:block;height:clamp(12rem,24vw,19rem);overflow:auto;background:white;border:1px solid var(--line)}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption,.shots [role=status]{font-size:.88rem;color:var(--muted)}
+.shots label{margin-top:auto}
+.shots [hidden],#restore-shots[hidden]{display:none}
+.shots input{display:block;max-width:100%;font-size:.9rem;margin-top:.4rem}
+.shot-teaser{display:flex;align-items:center;gap:.75rem;margin-top:.9rem}
+.shot-teaser img{width:6rem;height:4.5rem;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.shot-teaser span{min-width:0}
