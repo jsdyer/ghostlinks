@@ -1,7 +1,7 @@
 {
   "id": "ghostlinks",
   "title": "Ghost Links",
-  "description": "Look up archived pages, compare two Wikipedia screenshots from 2001 or your own pictures, and trace old Canadian government links.",
+  "description": "Look up archived pages, see CERN, Yahoo and Wikipedia screenshots, compare your own pictures and trace old Canadian government links.",
   "category": "media",
   "tags": [
     "wayback",
@@ -16,7 +16,9 @@
     "GeoCities",
     "Chebucto",
     "screenshots",
-    "Wikipedia"
+    "Wikipedia",
+    "CERN",
+    "Yahoo"
   ],
   "icon": "unlink-2",
   "url": "/ghostlinks/",
@@ -31,7 +33,7 @@
   "use_cases": [
     {
       "path": "old-web/",
-      "title": "Explore five early websites in the Wayback Machine"
+      "title": "See early website screenshots and explore five Wayback histories"
     }
   ]
 }

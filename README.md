@@ -14,6 +14,8 @@ Use `#case=industry` to link to a curated record. Other apps can use `#url=` plu
 
 ## Compare screenshots
 
+The [early web gallery](https://coolcode.ca/ghostlinks/old-web/#pictures) presents the following unchanged Commons files with provenance alongside each picture. [W3 First Website.png](https://commons.wikimedia.org/wiki/File:W3_First_Website.png) shows the CERN/Tim Berners-Lee page in an emulator in 2021. Commons marks it public domain. [Yahoo screenshot 1994.png](https://commons.wikimedia.org/wiki/File:Yahoo_screenshot_1994.png) shows the simple factual directory credited to Yahoo, David Filo and Jerry Yang. Commons classifies this particular image as public domain based on its lack of original authorship. That assessment does not cover other Yahoo pages. The gallery links full files. For other replays a visitor may attach a local picture beside a dated entry for the life of the tab. No replay thumbnails are inferred from unrelated dates.
+
 [Open the two pictures](https://coolcode.ca/ghostlinks/#screenshots). Wikipedia contributors wrote the pages. The unchanged July screenshot is [Wikipedia2001.png by RodiauOUI](https://commons.wikimedia.org/wiki/File:Wikipedia2001.png). The unchanged December screenshot is [Wikipedia Screenshot 2001-12-17.png by Agon S. Buchholz](https://commons.wikimedia.org/wiki/File:Wikipedia_Screenshot_2001-12-17.png). Both files retain [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The compact December link shows only the top of the same file. The December replay link uses the timestamp visible in that screenshot. The July date comes from the file description.
 
 Archive access alone does not establish republication rights. See the [Internet Archive rights guidance](https://archivesupport.zendesk.com/hc/en-us/articles/360014759692-Rights). Before adding another public picture, check the source, underlying content, permission or licence, attribution, dates and any changes. Keep credits beside the picture and record them here. For other captures, visitors can compare two local PNG, JPEG or WebP screenshots. The browser decodes these in memory, revokes object URLs on replacement or reset, and never posts them or persists the choice.
@@ -43,7 +45,7 @@ GitHub Actions deploys the build artifact to GitHub Pages. The app's stylesheet,
 
 
 <!-- coolcode:guide -->
-Compare two licensed Wikipedia screenshots from 2001 or open your own screenshots locally. Try Chebucto Community Net, then paste any public page and choose a date. Ghost Links asks Wayback for a nearby copy and shows the actual capture date. The Canadian government examples also trace redirects checked by hand. You can check up to 50 addresses together.
+Open the early web guide for CERN in an emulator, Yahoo’s 1994 directory and two Wikipedia homepages from 2001. Add your own pictures beside any of the 15 replay dates for a private comparison. Try Chebucto Community Net, then paste any public page and choose a date. Ghost Links asks Wayback for a nearby copy and shows the actual capture date. The Canadian government examples also trace redirects checked by hand. You can check up to 50 addresses together.
 <!-- /coolcode:guide -->
 
 ## Check a list

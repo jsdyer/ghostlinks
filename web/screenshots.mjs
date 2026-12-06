@@ -1,3 +1,4 @@
+import {checkedPicture} from "./picture-file.mjs";
 // Never send file names or image bytes to a service or put them in the page URL.
 const story=document.querySelector("#wiki-story"), reset=document.querySelector("#restore-shots");
 const slots=Array.from(document.querySelectorAll(".shots figure"),figure=>{
@@ -23,14 +24,7 @@ const slots=Array.from(document.querySelectorAll(".shots figure"),figure=>{
     }
     let url;
     try {
-      // Check the signature as well as the browser's MIME hint before linking a local file.
-      const bytes=new Uint8Array(await selected.slice(0,12).arrayBuffer());
-      const magic=String.fromCharCode(...bytes);
-      const type=magic.startsWith("\x89PNG\r\n\x1a\n")?"image/png":
-        magic.startsWith("\xff\xd8\xff")?"image/jpeg":
-        magic.startsWith("RIFF")&&magic.slice(8)==="WEBP"?"image/webp":"";
-      if(type!==selected.type)throw Error("Unexpected image format");
-      url=URL.createObjectURL(new Blob([selected],{type}));
+      url=URL.createObjectURL(await checkedPicture(selected));
       const image=new Image();
       image.alt="Open your screenshot at full size";
       image.src=url;
